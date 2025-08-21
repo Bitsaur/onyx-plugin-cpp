@@ -1,0 +1,71 @@
+{
+  "id": "CPP",
+  "name": "C/C++",
+  "publisher": "Bitsaur",
+  "description": "Syntax highlighting for C/C++",
+  "author": "Bitsaur",
+  "version": "1.0.0",
+  "type": "python",
+  "definitions": {
+    "languages": [
+      {
+        "id": "cpp",
+        "name": "C++",
+        "extensions": [ "cpp", "cxx", "c++", "cc", "hpp", "hxx", "h++", "inl" ],
+        "configuration": "cpp",
+        "rules": {
+          "type": "tree-sitter",
+          "color": "queries/color.scm",
+          "pinLine": "queries/pin_line.scm",
+          "indent": "queries/indent.scm",
+          "fold": "queries/fold.scm"
+        }
+      },
+      {
+        "id": "c",
+        "name": "C",
+        "extensions": [ "c", "h" ],
+        "configuration": "cpp",
+        "rules": {
+          "type": "tree-sitter",
+          "color": "queries/color.scm",
+          "pinLine": "queries/pin_line.scm",
+          "indent": "queries/indent.scm",
+          "fold": "queries/fold.scm"
+        }
+      }
+    ],
+    "language_configurations": [
+      {
+        "id": "cpp",
+        "comments": {
+          "lineComment": "//",
+          "blockComment": [ "/*", "*/" ]
+        },
+        "brackets": [
+          ["{", "}"],
+          ["[", "]"],
+          ["(", ")"]
+        ],
+        "autoClosingPairs": [
+          { "open": "{", "close": "}" },
+          { "open": "[", "close": "]" },
+          { "open": "(", "close": ")" },
+          { "open": "'", "close": "'", "notIn": ["@String", "comment"] },
+          { "open": "\"", "close": "\"", "notIn": ["@String"] },
+          { "open": "`", "close": "`", "notIn": ["@String", "comment"] },
+          { "open": "/**", "close": " */", "notIn": ["@String"] }
+        ],
+        "autoCloseBefore": ";:.,=}])>` \n\t",
+        "surroundingPairs": [
+          ["{", "}"],
+          ["[", "]"],
+          ["(", ")"],
+          ["'", "'"],
+          ["\"", "\""],
+          ["`", "`"]
+        ]
+      }
+    ]
+  }
+}
